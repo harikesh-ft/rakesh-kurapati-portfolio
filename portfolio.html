@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rakesh Kurapati — Founder, Fast Tracks Car Care</title>
+<meta name="description" content="Rakesh Kurapati — Entrepreneur, Car Enthusiast & Founder of Fast Tracks Car Care, Hyderabad.">
+<link rel="icon" type="image/png" href="./fasttracks_icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;--gold-l:#E8C96A;--gold-d:#6B5420;
+  --black:#060606;--dark:#0C0C0C;--card:#111;
+  --border:rgba(201,168,76,.14);--text:#F0EBE0;--muted:#5E5548;
+}
+html{scroll-behavior:auto}
+body{background:var(--black);color:var(--text);font-family:'Barlow',sans-serif;overflow-x:hidden}
+
+/* CURSOR */
+.cursor{width:10px;height:10px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference}
+.cursor-ring{width:34px;height:34px;border:1px solid rgba(201,168,76,.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s}
+@media(max-width:900px){.cursor,.cursor-ring{display:none}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:26px 60px;background:linear-gradient(to bottom,rgba(6,6,6,.9),transparent);backdrop-filter:blur(4px)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:4px;color:var(--gold);opacity:0}
+.nav-links{display:flex;gap:36px}
+.nav-links a{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:rgba(240,235,224,.45);text-decoration:none;transition:color .3s;opacity:0}
+.nav-links a:hover{color:var(--gold)}
+@media(max-width:900px){nav{padding:18px 24px}.nav-links{display:none}}
+
+/* HERO */
+#hero{position:relative;height:100vh;min-height:680px;display:flex;align-items:flex-end;overflow:hidden}
+#three-canvas{position:absolute;inset:0;z-index:0}
+.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 65% 40%,rgba(201,168,76,.05),transparent),linear-gradient(to top,rgba(6,6,6,.96) 0%,rgba(6,6,6,.25) 60%,rgba(6,6,6,.05) 100%);z-index:1}
+.hero-content{position:relative;z-index:2;padding:0 60px 88px;width:100%}
+.hero-eye{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:14px;overflow:hidden}
+.hero-eye span{display:inline-block}
+.hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,11vw,150px);line-height:.88;letter-spacing:2px;margin-bottom:28px}
+.hero-name-line{overflow:hidden;display:block}
+.hero-name-line span{display:inline-block}
+.hero-tag{font-family:'Barlow Condensed',sans-serif;font-size:clamp(15px,1.8vw,20px);font-weight:300;color:rgba(240,235,224,.5);letter-spacing:1px;overflow:hidden}
+.hero-tag span{display:inline-block}
+.scroll-hint{position:absolute;bottom:36px;right:60px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;opacity:0}
+.scroll-line{width:1px;height:56px;background:linear-gradient(to bottom,var(--gold),transparent);animation:spulse 2s ease-in-out infinite}
+@keyframes spulse{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:1;transform:scaleY(.6)}}
+@media(max-width:900px){.hero-content{padding:0 24px 72px}.scroll-hint{display:none}}
+
+/* SHARED */
+.gold-line{width:100%;height:1px;background:linear-gradient(to right,transparent,var(--gold-d),transparent)}
+.s-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.s-label::after{content:'';flex:0 0 56px;height:1px;background:var(--border)}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6.5vw,84px);line-height:.92;letter-spacing:2px;margin-bottom:0}
+.s-title em{font-style:normal;color:var(--gold)}
+.s-title .ln{overflow:hidden}
+.s-title .ln span{display:inline-block}
+
+/* ABOUT */
+#about{padding:130px 60px;display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:start;background:var(--dark)}
+.about-body p{font-size:15.5px;line-height:1.85;color:rgba(240,235,224,.62);margin-bottom:18px}
+.about-body strong{color:var(--gold-l);font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);border:1px solid var(--border);margin:40px 0}
+.stat{background:var(--card);padding:32px 26px;position:relative;overflow:hidden}
+.stat::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .7s ease}
+.stat.on::after{transform:scaleX(1)}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--gold);line-height:1;margin-bottom:4px}
+.stat-l{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.qblock{border-left:2px solid var(--gold);padding:26px 30px;background:rgba(201,168,76,.03)}
+.qtext{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-style:italic;font-weight:300;line-height:1.6;color:rgba(240,235,224,.8);margin-bottom:14px}
+.qattr{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-family:'Barlow Condensed',sans-serif}
+@media(max-width:900px){#about{grid-template-columns:1fr;gap:48px;padding:80px 24px}}
+
+/* ACHIEVEMENTS */
+#achievements{padding:130px 60px;background:var(--black)}
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border:1px solid var(--border);margin-top:70px}
+.ach-card{background:var(--card);padding:44px 36px;position:relative;overflow:hidden;transition:background .35s}
+.ach-card:hover{background:#161410}
+.ach-card::after{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.ach-card:hover::after{transform:scaleX(1)}
+.ach-icon{font-size:26px;margin-bottom:22px;display:block}
+.ach-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;margin-bottom:10px;line-height:1}
+.ach-sub{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.ach-desc{font-size:14px;color:var(--muted);line-height:1.75}
+@media(max-width:900px){#achievements{padding:80px 24px}.ach-grid{grid-template-columns:1fr}}
+
+/* STORY */
+#story{padding:130px 60px;background:var(--dark)}
+.story-inner{max-width:840px}
+.tl{margin-top:72px;position:relative}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--gold),transparent)}
+.tl-item{padding:0 0 66px 52px;position:relative}
+.tl-dot{position:absolute;left:-5px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--black);border:2px solid var(--gold);box-shadow:0 0 14px rgba(201,168,76,.5)}
+.tl-yr{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.tl-h{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;letter-spacing:1px;margin-bottom:10px}
+.tl-b{font-size:15px;line-height:1.75;color:rgba(240,235,224,.58)}
+@media(max-width:900px){#story{padding:80px 24px}}
+
+/* GARAGE */
+#cars{padding:130px 60px;background:var(--black)}
+.cars-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:72px}
+.car-card{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--card)}
+.car-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .9s cubic-bezier(.25,.46,.45,.94);transform:scale(1.06);font-size:0;color:transparent}
+.car-card:hover .car-img{transform:scale(1.02)}
+.car-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,6,.96) 0%,rgba(6,6,6,.2) 55%,transparent 100%);z-index:1}
+.car-glow{position:absolute;inset:0;opacity:0;transition:opacity .5s;z-index:1;pointer-events:none}
+.car-lambo .car-glow{background:radial-gradient(ellipse at center,rgba(201,168,76,.12),transparent 70%)}
+.car-maserati .car-glow{background:radial-gradient(ellipse at center,rgba(200,30,30,.1),transparent 70%)}
+.car-card:hover .car-glow{opacity:1}
+.car-badge{position:absolute;top:22px;right:22px;padding:5px 14px;border:1px solid rgba(201,168,76,.5);font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);background:rgba(6,6,6,.7);backdrop-filter:blur(8px);z-index:2}
+.car-info{position:absolute;bottom:0;left:0;right:0;padding:36px;z-index:2;transform:translateY(6px);transition:transform .4s ease}
+.car-card:hover .car-info{transform:translateY(0)}
+.car-brand{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.car-model{font-family:'Bebas Neue',sans-serif;font-size:46px;letter-spacing:3px;line-height:1;margin-bottom:8px}
+.car-desc{font-size:13px;color:rgba(240,235,224,.45)}
+@media(max-width:900px){#cars{padding:80px 24px}.cars-grid{grid-template-columns:1fr}}
+
+/* PHILOSOPHY */
+#philosophy{padding:130px 60px;background:var(--dark);text-align:center}
+.phil-inner{max-width:960px;margin:0 auto}
+.big-q{font-family:'Barlow Condensed',sans-serif;font-size:clamp(22px,3.2vw,38px);font-style:italic;font-weight:300;line-height:1.52;color:rgba(240,235,224,.82);margin:56px 0 24px;padding:0 20px}
+.big-q .word{display:inline-block;opacity:0;transform:translateY(18px)}
+.q-attr{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:80px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;text-align:left}
+.pillar{padding-top:26px;position:relative}
+.pillar::before{content:'';position:absolute;top:0;left:0;width:0;height:1px;background:var(--gold);transition:width .8s ease}
+.pillar.on::before{width:100%}
+.p-num{font-family:'Bebas Neue',sans-serif;font-size:60px;color:rgba(201,168,76,.09);line-height:1;margin-bottom:8px}
+.p-title{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;letter-spacing:1px;margin-bottom:10px}
+.p-text{font-size:14px;color:var(--muted);line-height:1.75}
+@media(max-width:900px){#philosophy{padding:80px 24px}.pillars{grid-template-columns:1fr}}
+
+/* CONNECT */
+#connect{padding:130px 60px;background:var(--black);text-align:center}
+.conn-inner{max-width:680px;margin:0 auto}
+.conn-inner p{font-size:16px;color:rgba(240,235,224,.48);line-height:1.85;margin:28px 0 52px}
+.conn-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.cbtn{display:inline-flex;align-items:center;gap:9px;padding:13px 30px;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;transition:all .3s}
+.cbtn.pri{background:var(--gold);color:var(--black);font-weight:700}
+.cbtn.pri:hover{background:var(--gold-l)}
+.cbtn.out{border:1px solid var(--border);color:var(--muted)}
+.cbtn.out:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:900px){#connect{padding:80px 24px}}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:38px 60px;display:flex;justify-content:space-between;align-items:center;background:var(--dark);flex-wrap:wrap;gap:12px}
+.f-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;color:var(--gold)}
+.f-copy{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted)}
+@media(max-width:900px){footer{padding:28px 24px;flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curR"></div>
+
+<nav>
+  <div class="nav-logo">RK</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#story">Story</a>
+    <a href="#cars">The Garage</a>
+    <a href="#connect">Connect</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="three-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eye"><span>Founder · Entrepreneur · Car Enthusiast</span></div>
+    <div class="hero-name">
+      <span class="hero-name-line"><span>Rakesh</span></span>
+      <span class="hero-name-line"><span>Kurapati</span></span>
+    </div>
+    <div class="hero-tag"><span>Building Hyderabad's most elite car care destination.</span></div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left">
+    <div class="s-label">Who I Am</div>
+    <h2 class="s-title">
+      <div class="ln"><span>Driven By</span></div>
+      <div class="ln"><span><em>Passion</em></span></div>
+    </h2>
+    <div class="about-body" style="margin-top:36px">
+      <p>I'm <strong>Rakesh Kurapati</strong>, the founder of <strong>Fast Tracks Car Care</strong> — Hyderabad's go-to destination for the most discerning car owners. What started as a raw obsession with automobiles grew into one of the city's most recognised names in the premium car space.</p>
+      <p>With over <strong>two decades of experience</strong> in the automotive world, I've built a team and a brand that treats every car — from daily drivers to exotic supercars — with the same uncompromising standard.</p>
+      <p>I believe in building systems, not just businesses. In creating legacy, not just revenue. Every decision — including the cars I own — is a deliberate investment in the vision.</p>
+    </div>
+  </div>
+  <div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n" data-t="20" data-s="+">0</div><div class="stat-l">Years Experience</div></div>
+      <div class="stat"><div class="stat-n" data-t="500" data-s="+">0</div><div class="stat-l">Happy Clients</div></div>
+      <div class="stat"><div class="stat-n" data-t="2" data-s="+">0</div><div class="stat-l">Exotic Supercars</div></div>
+      <div class="stat"><div class="stat-n" data-t="1">0</div><div class="stat-l">Uncompromising Vision</div></div>
+    </div>
+    <div class="qblock">
+      <div class="qtext">"After I bought the Lamborghini, I saw massive growth in my business, my social media, and my network. It wasn't just a car — it was an accelerator."</div>
+      <div class="qattr">— Rakesh Kurapati</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="s-label">Recognition</div>
+  <h2 class="s-title"><div class="ln"><span>Built &amp; <em>Recognised</em></span></div></h2>
+  <div class="ach-grid">
+    <div class="ach-card">
+      <span class="ach-icon">🎙️</span>
+      <div class="ach-title">Flintstory Podcast</div>
+      <div class="ach-sub">Featured Guest · Episode #09</div>
+      <div class="ach-desc">Invited to share the journey behind Fast Tracks — from a passion project to Hyderabad's most-talked-about premium car studio. The full episode went viral in the Indian car community.</div>
+    </div>
+    <div class="ach-card">
+      <span class="ach-icon">🚀</span>
+      <div class="ach-title">Fast Tracks Car Care</div>
+      <div class="ach-sub">Founder & CEO · Hyderabad</div>
+      <div class="ach-desc">Founded and scaled Hyderabad's premier automotive destination. 20+ years of excellence in PPF, ceramic coating, custom wraps, and exotic car care for the city's most discerning owners.</div>
+    </div>
+    <div class="ach-card">
+      <span class="ach-icon">📱</span>
+      <div class="ach-title">Viral Social Presence</div>
+      <div class="ach-sub">@rakesh_knv · Instagram</div>
+      <div class="ach-desc">The Lamborghini sparked explosive social growth — viral reels, brand collaborations, and a community of car enthusiasts. Business and personal brand, perfectly unified.</div>
+    </div>
+    <div class="ach-card">
+      <span class="ach-icon">🏆</span>
+      <div class="ach-title">Telugu Founders India</div>
+      <div class="ach-sub">Featured Entrepreneur</div>
+      <div class="ach-desc">Recognised among Telugu founders as a model of passion-to-profit entrepreneurship — building a category-defining brand from the ground up with zero shortcuts.</div>
+    </div>
+    <div class="ach-card">
+      <span class="ach-icon">🎬</span>
+      <div class="ach-title">Rags to Riches Story</div>
+      <div class="ach-sub">Documentary Feature</div>
+      <div class="ach-desc">His journey from car enthusiast to supercar owner and business founder was documented and shared widely across the Indian automotive and startup ecosystem.</div>
+    </div>
+    <div class="ach-card">
+      <span class="ach-icon">🎤</span>
+      <div class="ach-title">Signature Studios</div>
+      <div class="ach-sub">Full Interview · Car Podcast</div>
+      <div class="ach-desc">A full-length sit-down covering his entrepreneurial philosophy, building in the luxury space, and what it means to think like an owner — not an operator.</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-inner">
+    <div class="s-label">The Journey</div>
+    <h2 class="s-title">
+      <div class="ln"><span>From Passion</span></div>
+      <div class="ln"><span>To <em>Empire</em></span></div>
+    </h2>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-yr">The Beginning</div>
+        <div class="tl-h">A Love Affair With Cars</div>
+        <div class="tl-b">Long before Fast Tracks was a brand, Rakesh was the guy who could name every car on the road by spec, sound, and story. The passion was never a hobby — it was always going to be the career.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-yr">The Foundation</div>
+        <div class="tl-h">Fast Tracks Car Care Is Born</div>
+        <div class="tl-b">Starting from scratch in Hyderabad, Rakesh built Fast Tracks into the city's most trusted name for premium automotive care — attracting the most demanding car owners in the city.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-yr">The Turning Point</div>
+        <div class="tl-h">The Lamborghini Moment</div>
+        <div class="tl-b">Buying a Lamborghini transformed the business. Foot traffic surged. Social media exploded. Partnerships flooded in. Rakesh proved a supercar can be the ultimate marketing investment when wielded with the right vision.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-yr">The Collection Grows</div>
+        <div class="tl-h">The Maserati MC20</div>
+        <div class="tl-b">The Maserati MC20 — 630hp Nettuno V6, hand-built in Italy, butterfly doors that stop traffic. The second machine in the garage and proof that the taste only gets sharper.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-yr">Today & Beyond</div>
+        <div class="tl-h">Building the Legacy</div>
+        <div class="tl-b">Featured in podcasts, sought for collaborations, leading a growing team — Rakesh is building something that outlasts the business. A legacy of taste, vision, and proof that passion executed with discipline becomes a dynasty.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- GARAGE -->
+<section id="cars">
+  <div class="s-label">The Garage</div>
+  <h2 class="s-title"><div class="ln"><span>The <em>Machines</em></span></div></h2>
+  <p style="color:var(--muted);font-size:15px;margin-top:16px;max-width:520px">Every car tells a story. These two define Rakesh's philosophy: uncompromising, Italian, impossible to ignore.</p>
+  <div class="cars-grid">
+    <div class="car-card car-lambo">
+      <img class="car-img" src="./lambo.jpg" alt="Rakesh Kurapati Lamborghini Huracan">
+      <div class="car-ov"></div><div class="car-glow"></div>
+      <div class="car-badge">Personal Garage</div>
+      <div class="car-info">
+        <div class="car-brand">Lamborghini</div>
+        <div class="car-model">The Bull</div>
+        <div class="car-desc">The car that changed everything — business, brand, and legacy.</div>
+      </div>
+    </div>
+    <div class="car-card car-maserati">
+      <img class="car-img" src="./maserati.jpg" alt="Rakesh Kurapati Maserati MC20">
+      <div class="car-ov"></div><div class="car-glow"></div>
+      <div class="car-badge">Personal Garage</div>
+      <div class="car-info">
+        <div class="car-brand">Maserati</div>
+        <div class="car-model">MC20</div>
+        <div class="car-desc">630hp Nettuno V6. Italian craftsmanship at its absolute peak.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="phil-inner">
+    <div class="s-label" style="justify-content:center">Mindset</div>
+    <h2 class="s-title" style="text-align:center"><div class="ln"><span>The <em>Philosophy</em></span></div></h2>
+    <div class="big-q" id="bigQ">
+      If you're constantly busy like an employee — handling everything yourself, stuck in daily operations — you may stay occupied, but you'll never truly grow. Real growth means stepping back, thinking strategically, and letting systems and people carry the weight.
+    </div>
+    <div class="q-attr">— Rakesh Kurapati</div>
+    <div class="pillars">
+      <div class="pillar"><div class="p-num">01</div><div class="p-title">Owner Mindset</div><div class="p-text">Stop working in the business. Start working on it. Strategy, vision, and systems over daily hustle — that's how real wealth is built.</div></div>
+      <div class="pillar"><div class="p-num">02</div><div class="p-title">Passion as Leverage</div><div class="p-text">When your work is your obsession, it doesn't feel like work. Rakesh turned a lifelong love for cars into a category-defining business.</div></div>
+      <div class="pillar"><div class="p-num">03</div><div class="p-title">Invest in Presence</div><div class="p-text">A Lamborghini isn't just a car — it's a signal. The right investments create confidence, attract opportunity, and build brand without a word.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-line"></div>
+
+<!-- CONNECT -->
+<section id="connect">
+  <div class="conn-inner">
+    <div class="s-label" style="justify-content:center">Get In Touch</div>
+    <h2 class="s-title" style="text-align:center"><div class="ln"><span>Let's <em>Connect</em></span></div></h2>
+    <p>Whether you want to talk cars, entrepreneurship, or simply be in the same room as the Lamborghini — Rakesh is always open to connecting with the right people.</p>
+    <div class="conn-btns">
+      <a href="https://www.instagram.com/rakesh_knv/" target="_blank" rel="noopener" class="cbtn pri">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </a>
+      <a href="https://in.linkedin.com/in/rakeshkurapati52" target="_blank" rel="noopener" class="cbtn out">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://fasttrackscarcare.in" target="_blank" rel="noopener" class="cbtn out">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        Fast Tracks
+      </a>
+      <a href="https://www.youtube.com/watch?v=8n_2Mmt8FFM" target="_blank" rel="noopener" class="cbtn out">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        Watch Podcast
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">Rakesh Kurapati</div>
+  <div class="f-copy">© 2025 · Founder, Fast Tracks Car Care · Hyderabad</div>
+</footer>
+
+<script>
+// ── LENIS ──
+const lenis = new Lenis({ duration: 1.4, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+requestAnimationFrame(raf);
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);
+gsap.registerPlugin(ScrollTrigger);
+
+// ── THREE.JS GOLD PARTICLES ──
+(function(){
+  const canvas = document.getElementById('three-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, .1, 1000);
+  camera.position.z = 5;
+
+  const N = 2000;
+  const pos = new Float32Array(N*3), col = new Float32Array(N*3);
+  for(let i=0;i<N;i++){
+    pos[i*3]   = (Math.random()-.5)*22;
+    pos[i*3+1] = (Math.random()-.5)*14;
+    pos[i*3+2] = (Math.random()-.5)*10;
+    const b = .35+Math.random()*.65;
+    col[i*3]=b*.82; col[i*3+1]=b*.67; col[i*3+2]=b*.30;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color',    new THREE.BufferAttribute(col, 3));
+  const mat = new THREE.PointsMaterial({ size:.035, vertexColors:true, transparent:true, opacity:.75, sizeAttenuation:true });
+  const pts = new THREE.Points(geo, mat);
+  scene.add(pts);
+
+  let mx=0,my=0;
+  addEventListener('mousemove', e=>{ mx=(e.clientX/innerWidth-.5)*2; my=-(e.clientY/innerHeight-.5)*2; });
+  addEventListener('resize', ()=>{ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
+
+  let t=0;
+  (function loop(){
+    requestAnimationFrame(loop);
+    t+=.0007;
+    pts.rotation.y = t*.12 + mx*.05;
+    pts.rotation.x = my*.035;
+    const p = geo.attributes.position.array;
+    for(let i=0;i<N;i++) p[i*3+1] += Math.sin(t + i*.6)*.00025;
+    geo.attributes.position.needsUpdate=true;
+    renderer.render(scene, camera);
+  })();
+})();
+
+// ── CUSTOM CURSOR ──
+const cur=document.getElementById('cur'), curR=document.getElementById('curR');
+let fx=0,fy=0,cx=0,cy=0;
+addEventListener('mousemove', e=>{ cx=e.clientX; cy=e.clientY; gsap.to(cur,{x:cx,y:cy,duration:.08}); });
+(function fc(){ fx+=(cx-fx)*.1; fy+=(cy-fy)*.1; gsap.set(curR,{x:fx,y:fy}); requestAnimationFrame(fc); })();
+
+// ── HERO ENTRANCE ──
+const htl = gsap.timeline({ delay:.2 });
+htl
+  .to('.nav-logo',    { opacity:1, duration:.6, ease:'power2.out' })
+  .to('.nav-links a', { opacity:1, stagger:.07, duration:.5, ease:'power2.out' }, '-=.3')
+  .from('.hero-eye span',        { y:30, opacity:0, duration:.8, ease:'power3.out' }, .4)
+  .from('.hero-name-line span',  { y:'110%', duration:1, stagger:.12, ease:'power4.out' }, .6)
+  .from('.hero-tag span',        { y:18, opacity:0, duration:.8, ease:'power2.out' }, 1.1)
+  .to('.scroll-hint',            { opacity:1, duration:.6 }, 1.6);
+
+// ── SCROLL REVEALS ──
+// Section headings
+gsap.utils.toArray('.s-title .ln span').forEach(el => {
+  gsap.from(el, { y:'105%', duration:.9, ease:'power4.out', scrollTrigger:{ trigger:el, start:'top 90%' } });
+});
+// About body
+gsap.utils.toArray('.about-body p').forEach((p,i) => {
+  gsap.from(p, { y:22, opacity:0, duration:.75, ease:'power2.out', delay:i*.08, scrollTrigger:{ trigger:p, start:'top 90%' } });
+});
+// Quote block
+gsap.from('.qblock', { x:36, opacity:0, duration:.9, ease:'power3.out', scrollTrigger:{ trigger:'.qblock', start:'top 88%' } });
+// Stats counter
+document.querySelectorAll('.stat-n[data-t]').forEach(el => {
+  const t = parseInt(el.dataset.t), s = el.dataset.s||'';
+  ScrollTrigger.create({ trigger:el, start:'top 88%', onEnter:()=>{
+    el.closest('.stat').classList.add('on');
+    gsap.to({v:0},{ v:t, duration:1.8, ease:'power2.out', onUpdate(){ el.textContent=Math.round(this.targets()[0].v)+s; } });
+  }});
+});
+// Achievement cards
+gsap.from('.ach-card', { y:55, opacity:0, stagger:.09, duration:.7, ease:'power3.out', scrollTrigger:{ trigger:'.ach-grid', start:'top 82%' } });
+// Timeline
+gsap.utils.toArray('.tl-item').forEach(el => {
+  gsap.from(el, { x:-36, opacity:0, duration:.8, ease:'power3.out', scrollTrigger:{ trigger:el, start:'top 88%' } });
+});
+// Car cards
+gsap.utils.toArray('.car-card').forEach((c,i) => {
+  gsap.from(c.querySelector('.car-img'), { scale:1.15, duration:1.4, ease:'power3.out', delay:i*.15, scrollTrigger:{ trigger:c, start:'top 82%' } });
+});
+// Philosophy quote word-by-word
+const qEl = document.getElementById('bigQ');
+const words = qEl.textContent.trim().split(/\s+/);
+qEl.innerHTML = words.map(w=>`<span class="word">${w}&nbsp;</span>`).join('');
+gsap.to('#bigQ .word', { y:0, opacity:1, stagger:.028, duration:.45, ease:'power2.out', scrollTrigger:{ trigger:'#bigQ', start:'top 82%' } });
+// Pillars
+gsap.utils.toArray('.pillar').forEach((p,i) => {
+  ScrollTrigger.create({ trigger:p, start:'top 82%', onEnter:()=>p.classList.add('on') });
+  gsap.from(p, { y:28, opacity:0, duration:.7, delay:i*.11, ease:'power3.out', scrollTrigger:{ trigger:p, start:'top 84%' } });
+});
+// Labels
+gsap.utils.toArray('.s-label').forEach(el => {
+  gsap.from(el, { x:-18, opacity:0, duration:.65, ease:'power2.out', scrollTrigger:{ trigger:el, start:'top 92%' } });
+});
+// Connect
+gsap.from('.conn-inner p', { y:18, opacity:0, duration:.7, ease:'power2.out', scrollTrigger:{ trigger:'#connect', start:'top 82%' } });
+gsap.from('.cbtn', { y:18, opacity:0, stagger:.07, duration:.6, ease:'power2.out', scrollTrigger:{ trigger:'.conn-btns', start:'top 90%' } });
+</script>
+</body>
+</html>
